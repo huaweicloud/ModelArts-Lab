@@ -119,7 +119,8 @@ def decode_bbox(conv_output, anchors, img_w, img_h):
         box = [int(pred[ix, iy]) for iy in range(4)]
         box.append(int(pred[ix, 5]))
         box.append(pred[ix, 4])
-        all_boxes[box[4]-1].append(box)
+        # class_names 的类别 ID 从 0 开始，直接作为分类桶下标。
+        all_boxes[box[4]].append(box)
 
     return all_boxes
 
